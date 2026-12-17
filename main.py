@@ -173,7 +173,9 @@ def main():
     d.ellipse(sc([618, 424, 662, 458]), fill=(120, 200, 240), outline=OUT, width=4 * S)
 
     # ================= THE LOPSIDED LOAF =================
-    # held high, tilting: one huge bulging side, one sad little side
+    # Held high above the head so the proud face stays fully visible, and
+    # tilting hard: the right side bulges and droops, the left stays small.
+    # That asymmetry is the whole joke, readable at thumbnail size.
     loaf = [(330, 330), (314, 254), (368, 184), (480, 142), (606, 146), (702, 196),
             (750, 286), (716, 366), (632, 404), (500, 400), (398, 378)]
     d.polygon([(x * S, y * S) for x, y in loaf], fill=(216, 140, 62), outline=OUT, width=8 * S)
@@ -219,7 +221,9 @@ def main():
         r = rng.uniform(2, 9)
         d.ellipse(sc([fx - r, fy - r // 2, fx + r, fy + r // 2]), fill=(255, 252, 244, 190))
 
+    # Downscale from the 2x canvas: gate wants exactly 1024x1024, <= 1 MiB.
     img = img.resize((1024, 1024), Image.LANCZOS)
+    assert img.size == (1024, 1024)
     os.makedirs("/output", exist_ok=True)
     img.save("/output/entry.png", optimize=True)
 
